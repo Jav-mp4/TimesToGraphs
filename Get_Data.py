@@ -161,6 +161,8 @@ def process_text_files(search_root):
     # dirs contiene las carpetas que se encuentran en donde se esta evaluando actualmente
     # files contiene los archivos en donde se esta evaluando actualmente
     for root, dirs, files in os.walk(search_root):
+        if "Ignore_Content" in dirs:
+            dirs.remove("Ignore_Content")
         for file_name in files:
             # Al encontrar un archivo de texto lo procesa para obtener los tiempos
             if file_name.endswith(".txt"):
